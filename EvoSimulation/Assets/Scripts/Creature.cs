@@ -1,72 +1,82 @@
 using UnityEngine;
 
-public enum CreatureColor { Red, Blue }
+public enum CreatureColor
+{
+    Red,
+    Blue
+};
 
 public class Creature : MonoBehaviour
 {
     [Header("Properties")]
-    public CreatureColor color;
-    public float age = 0f;
-    public float reproductionCooldown = 0f;
-    
-    [Header("Rates")]
-    public float maxAge = 10f;
+    public CreatureColor creatureColor;
+    public float age = 0f; 
+    public float reproductionCoolDown = 0f;
+
+    [Header("Rates")] public float maxAge = 10f;
     public float reproductionRate = 3f;
-    
+
     private Renderer creatureRenderer;
     private bool canReproduce = false;
+    
 
     void Awake()
     {
         creatureRenderer = GetComponent<Renderer>();
     }
-
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SetColor(color);
+        SetColor(creatureColor);
     }
 
+    // Update is called once per frame
     void Update()
     {
-        age += Time.deltaTime;
-        reproductionCooldown -= Time.deltaTime;
-        
-        // Check if ready to reproduce
-        canReproduce = reproductionCooldown <= 0f;
-        
-        // Die of old age
-        if (age >= maxAge)
+        age += Time.deltaTime; 
+        reproductionCoolDown -= Time.deltaTime;
+
+        canReproduce = reproductionCoolDown <= 0f;
+
+        if (age > maxAge)
         {
-            Die();
+            Die(); 
         }
     }
 
     public void SetColor(CreatureColor newColor)
     {
-        color = newColor;
-        creatureRenderer.material.color = (color == CreatureColor.Red) ? Color.red : Color.blue;
+        creatureColor = newColor;
+
+        if (creatureColor == CreatureColor.Red)
+            creatureRenderer.material.color = Color.red; 
+        else if (creatureColor == CreatureColor.Blue)
+            creatureRenderer.material.color = Color.blue; 
     }
 
     public void SetRates(float newMaxAge, float newReproRate)
     {
         maxAge = newMaxAge;
         reproductionRate = newReproRate;
-        reproductionCooldown = reproductionRate;
+        reproductionCoolDown = reproductionRate; 
     }
 
     public bool CanReproduce()
     {
-        return canReproduce && age > 1f; // Must be at least 1 second old
+        return canReproduce && age > 1f; 
     }
 
     public void ResetReproduction()
     {
-        reproductionCooldown = reproductionRate;
+        reproductionCoolDown = reproductionRate; 
     }
 
     void Die()
-    {
-        FindObjectOfType<SimulationManager>().RemoveCreature(this);
-        Destroy(gameObject);
+    { 
+        FindObjectOfType<SimulationManager>().RemoveCreature(this); 
+      Destroy(gameObject);
     }
+    
+    
 }

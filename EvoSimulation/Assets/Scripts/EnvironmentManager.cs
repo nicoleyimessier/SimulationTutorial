@@ -1,55 +1,68 @@
 using UnityEngine;
 
-public enum EnvironmentType { Circle, Square }
-
+public enum EnvironmentType
+{
+    Circle,
+    Square
+};
 public class EnvironmentManager : MonoBehaviour
 {
-    [Header("Environment Settings")]
-    public EnvironmentType currentEnvironment = EnvironmentType.Circle;
+    [Header("Environment Settings")] public EnvironmentType currentEnvironment = EnvironmentType.Circle;
     public GameObject circleEnvironment;
     public GameObject squareEnvironment;
-    
-    [Header("Environment Colors")]
-    public Material circleMaterial;
-    public Material squareMaterial;
 
+    [Header("Env Colors")] public Material circleMaterial;
+    public Material squareMaterial; 
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         SetEnvironment(currentEnvironment);
     }
 
-    public void SetEnvironment(EnvironmentType envType)
+    // Update is called once per frame
+    void Update()
     {
-        currentEnvironment = envType;
         
-        // Toggle environment visibility
-        circleEnvironment.SetActive(envType == EnvironmentType.Circle);
-        squareEnvironment.SetActive(envType == EnvironmentType.Square);
+    }
+    
+    public void SetEnvironment(EnvironmentType environment)
+    {
+        currentEnvironment = environment;
         
-        // Update materials
-        if (envType == EnvironmentType.Circle)
+        circleEnvironment.SetActive(environment == EnvironmentType.Circle );
+        squareEnvironment.SetActive(environment == EnvironmentType.Square);
+
+        if (environment == EnvironmentType.Circle)
         {
-            circleEnvironment.GetComponent<Renderer>().material = circleMaterial;
+            circleEnvironment.GetComponent<Renderer>().material = circleMaterial; 
         }
-        else
+        else if (environment == EnvironmentType.Square)
         {
             squareEnvironment.GetComponent<Renderer>().material = squareMaterial;
         }
     }
 
-    public void SwitchEnvironment()
+    public void SwitchEvironment()
     {
-        EnvironmentType newEnv = (currentEnvironment == EnvironmentType.Circle) 
-            ? EnvironmentType.Square : EnvironmentType.Circle;
+        EnvironmentType newEnv; 
+        
+        if(currentEnvironment == EnvironmentType.Circle)
+            newEnv = EnvironmentType.Square;
+        else
+            newEnv = EnvironmentType.Circle;
+        
         SetEnvironment(newEnv);
     }
 
     public bool CreatureMatchesEnvironment(Creature creature)
     {
-        if (currentEnvironment == EnvironmentType.Circle && creature.color == CreatureColor.Blue)
+        if (currentEnvironment == EnvironmentType.Circle && creature.creatureColor == CreatureColor.Blue)
             return true;
-        if (currentEnvironment == EnvironmentType.Square && creature.color == CreatureColor.Red)
+
+        if (currentEnvironment == EnvironmentType.Square && creature.creatureColor == CreatureColor.Red)
             return true;
-        return false;
+
+        return false; 
     }
 }
